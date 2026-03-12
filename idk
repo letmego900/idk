@@ -1,0 +1,30 @@
+-- StarterGui > ScreenGui > TextLabel
+local player = game.Players.LocalPlayer
+
+-- Create screen UI
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- Create a label to show your in-game currency
+local coinLabel = Instance.new("TextLabel")
+coinLabel.Parent = screenGui
+coinLabel.Size = UDim2.new(0, 200, 0, 50)
+coinLabel.Position = UDim2.new(0, 20, 0, 20)
+coinLabel.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+coinLabel.TextColor3 = Color3.fromRGB(255, 223, 0)
+coinLabel.TextScaled = true
+coinLabel.Text = "Coins: 0"
+
+-- Example “currency” variable
+local coins = 0
+
+-- Function to update the UI
+local function updateCoins()
+    coinLabel.Text = "Coins: " .. coins
+end
+
+-- Example: Add 10 coins every few seconds
+while task.wait(3) do
+    coins += 10
+    updateCoins()
+end
